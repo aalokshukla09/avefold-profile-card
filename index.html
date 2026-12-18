@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aalok Shukla | Full Stack Developer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #eff1f8;
+      --dot: #cdd2e3;
+      --card: #fff;
+      --ink: #181d34;
+      --muted: #606781;
+      --line: #e7e9f2;
+      --chip: #f6f7fc;
+      --accent: #504bb0;
+      --on-accent: #fff;
+      --success: #126442;
+      --error: #a52b36;
+      --sky-top: #8687e5;
+      --sky-mid: #f5b8bf;
+      --sky-base: #ffdeae;
+      --far: #bd90be;
+      --ridge: #7d70b3;
+      --slope: #4e5094;
+      --forest: #292f64;
+      --near: #191f49;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0e1120;
+      --dot: #262b43;
+      --card: #1c2135;
+      --ink: #f5f6ff;
+      --muted: #b8bed8;
+      --line: #333951;
+      --chip: #282e46;
+      --accent: #b5b1ff;
+      --on-accent: #181932;
+      --success: #83e7b5;
+      --error: #ffa8af;
+      --sky-top: #10143d;
+      --sky-mid: #444584;
+      --sky-base: #b388bd;
+      --far: #625999;
+      --ridge: #373c79;
+      --slope: #252d60;
+      --forest: #151c44;
+      --near: #0a1130;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      background-color: var(--page);
+      background-image: radial-gradient(var(--dot) 0.85px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .profile {
+      width: min(100%, 456px);
+      min-width: 0;
+      text-align: center;
+      background: var(--card);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 56px -18px #171f4938, 0 4px 14px #171f490a;
+    }
+
+    .cover { position: relative; }
+    svg { display: block; }
+    .landscape { width: 100%; }
+    .night, [data-theme="dark"] .day { display: none; }
+    [data-theme="dark"] .night { display: block; }
+    .toggle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #ffffff50;
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 3px 12px #1514391a;
+      cursor: pointer;
+    }
+    button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .toggle:active { transform: scale(.94); }
+    @media (hover: hover) {
+      .toggle:hover { background: var(--chip); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body, .profile, .avatar, .skill, .toggle {
+        transition: background-color .25s, color .25s, border-color .25s, transform .15s;
+      }
+    }
+
+    .avatar {
+      position: relative;
+      width: 28%;
+      margin: -14% auto 0;
+      border: 5px solid var(--card);
+      border-radius: 50%;
+      background: #ffda9c;
+      box-shadow: 0 3px 10px #1d26561a;
+    }
+    .details { padding: 0 clamp(16px, 6vw, 36px) 36px; }
+    h1 {
+      margin: 16px 0 4px;
+      font-size: clamp(1.65rem, 7vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+    }
+    p { margin: 0; font-size: 1.0625rem; line-height: 1.55; color: var(--muted); }
+    h2 {
+      margin: 26px 0 16px;
+      padding-top: 23px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 650;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .skill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+    .skill svg { width: 19px; height: 20px; }
+    .actions {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .actions button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--chip);
+      color: var(--ink);
+      font: 600 .9rem "Segoe UI", system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .actions button:hover { box-shadow: inset 0 0 0 1px currentColor; }
+    .actions button:active { transform: translateY(1px); }
+    .actions svg { flex: none; }
+    #download {
+      color: var(--on-accent);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    #copy.copied { color: var(--success); border-color: currentColor; }
+    .copied .copy-icon, #copy:not(.copied) .check-icon { display: none; }
+    #error { color: var(--error); font-size: .9rem; }
+    #error:not(:empty) { margin-top: 14px; }
+    #email {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--chip);
+      font: inherit;
+      text-align: center;
+    }
+    @media (max-width: 460px) {
+      .details { padding: 0 12px 28px; }
+      .avatar { width: 32%; margin-top: -16%; border-width: 4px; }
+      .toggle { top: 10px; right: 10px; }
+      ul { gap: 6px; }
+      .skill { padding: 9px 10px; gap: 5px; font-size: .8125rem; }
+      .skill svg { width: 16px; height: 17px; }
+      .actions { margin: 22px 4px 0; gap: 8px; }
+      .actions button { gap: 5px; font-size: .8125rem; }
+    }
+    @media (max-width: 379px) {
+      .actions { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 345px) {
+      .skill { padding-inline: 7px; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile">
+    <div class="cover">
+      <!-- The landscape changes from sunset to moonlight with the theme. -->
+      <svg class="landscape" viewBox="0 0 456 188" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="var(--sky-top)"/>
+            <stop offset=".56" stop-color="var(--sky-mid)"/>
+            <stop offset=".82" stop-color="var(--sky-base)"/>
+          </linearGradient>
+          <radialGradient id="glow">
+            <stop stop-color="#fff3bb" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#ffbf9a" stop-opacity="0"/>
+          </radialGradient>
+          <path id="pine" d="M0 0 -4 16 -2 15 -8 28 -4 26 -11 40 -6 37 -15 54 -8 51 -18 68 -2 64 -2 80 2 80 2 64 18 68 8 51 15 54 6 37 11 40 4 26 8 28 2 15 4 16Z"/>
+          <g id="grove">
+            <use href="#pine" transform="translate(0 18) scale(.65)"/>
+            <use href="#pine" x="16"/>
+            <use href="#pine" transform="translate(31 23) scale(.8)"/>
+            <use href="#pine" transform="translate(43 10) scale(.9)"/>
+            <use href="#pine" transform="translate(58 28) scale(.6)"/>
+          </g>
+        </defs>
+        <path fill="url(#sky)" d="M0 0H456V188H0Z"/>
+        <g class="day">
+          <circle cx="133" cy="88" r="108" fill="url(#glow)"/>
+          <circle cx="133" cy="88" r="29" fill="#fff5c7"/>
+          <path fill="#ffead5" opacity=".5" d="M0 52h97L62 49l-16-5-19 3-27-3Zm164 14h104l-41-3-14-4-17 4Zm76-30h106l-30-3-16-4-17 4Zm-192 51h89l-36-3-9-3-14 3Z"/>
+          <g fill="none" stroke="#453d73" stroke-linecap="round" stroke-width="1.8">
+            <path d="M198 41q6-1 10 5 2-7 9-8M226 51q4-1 7 3 1-4 5-5M174 52q4 0 6 3 2-4 5-4"/>
+          </g>
+        </g>
+        <g class="night" fill="#fff7d9">
+          <circle cx="133" cy="80" r="26"/>
+          <path stroke="white" stroke-width="2" stroke-linecap="round" d="M37 41h0m30 23h0m40-42h0m73 14h0m23 37h0m58-50h0m52 21h0m60-20h0m-12 41h0M226 49h0M74 33h0M166 61h0M289 61h0"/>
+          <path d="m84 48 1 5 4 1-4 1-1 5-1-5-4-1 4-1Zm167 4 1 5 4 1-4 1-1 5-1-5-4-1 4-1Z"/>
+        </g>
+        <path fill="var(--far)" d="M0 109 42 78l43 26 28-9 41 18 43-29 13 4 25-13 37 24 29-17 66 32 89-27v101H0Z"/>
+        <path fill="var(--ridge)" d="m0 69 34 14 13-3 32 21 20 6 23 15 24-3 49 12 56-28 23-4 19-16 13-4 22-19 14 6 26 21 12-1 30 17 46-20v105H0Z"/>
+        <path fill="#ffd5d0" opacity=".5" d="m274 99 19-16 13-4 22-19 14 6 26 21-27-14-6 3-8-9-5 14-9-1-15 12 3-7Z"/>
+        <path fill="var(--slope)" d="m0 96 43 10 41 21 39 4 78 28 72-30 45-11 39-21 22-1 37-21 40 8v105H0Z"/>
+        <path fill="var(--forest)" d="m0 112 82 28 98 29 126-8 80-36 70-23v86H0Z"/>
+        <g fill="var(--forest)">
+          <use href="#grove" transform="translate(33 101) scale(.7)"/>
+          <use href="#grove" transform="translate(74 119) scale(.52)"/>
+          <use href="#grove" transform="translate(105 135) scale(.4)"/>
+          <use href="#grove" transform="translate(352 109) scale(.64)"/>
+          <use href="#grove" transform="translate(324 130) scale(.48)"/>
+          <use href="#grove" transform="translate(390 81) scale(.87)"/>
+        </g>
+        <g fill="var(--near)">
+          <path d="m0 130 82 38 68 20H0Zm456-7-52 26-97 39h149Z"/>
+          <use href="#grove" transform="translate(-8 63) scale(1.32)"/>
+          <use href="#grove" transform="translate(51 125) scale(.91)"/>
+          <use href="#grove" transform="translate(97 154) scale(.57)"/>
+          <use href="#grove" transform="translate(348 143) scale(.7)"/>
+          <use href="#grove" transform="translate(386 111) scale(1.04)"/>
+          <use href="#pine" transform="translate(441 68) scale(1.6)"/>
+        </g>
+      </svg>
+      <button class="toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="day" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+          <g class="night">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+
+    <svg class="avatar" viewBox="0 0 120 120" aria-hidden="true">
+      <g stroke="#24203a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path fill="#5355ac" d="M12 125q2-25 23-31-10-17 15-17h20q24 0 15 17 21 5 23 31"/>
+        <path fill="#31366c" d="M36 92q24 20 49 0l-14-11H48Z"/>
+        <path fill="#ffb17f" d="M48 74v16q12 14 24 0V74"/>
+        <path fill="#dd805f" stroke="none" d="M49 79v7q13 9 22-1v-7"/>
+        <path fill="#ffc091" d="M31 52q-11-6-9 6 2 10 12 10 6 18 26 18t26-18q10 0 12-10 2-12-9-6V33L58 22 30 35Z"/>
+        <path fill="#272439" d="M31 56q-9-13-5-25 2-7 10-10-3-5-1-10 5 5 14 3Q67 2 78 15q14-1 16 17 1 8-5 24l-4-1q2-17-9-23-13 9-31 6l5-5q-15 3-15 22Z"/>
+        <path fill="none" stroke="#4a445e" stroke-width="3" d="M41 26q7-1 14-6t15-2M31 37q0-5 4-8"/>
+        <path fill="none" d="M40 47q6-4 12-1m16 0q6-3 12 1M60 59l-2 6 3 1m-8 6q7 6 14 0"/>
+        <g fill="#24203a" stroke="none">
+          <ellipse cx="47" cy="57" rx="2.3" ry="3.6"/>
+          <ellipse cx="73" cy="57" rx="2.3" ry="3.6"/>
+        </g>
+        <path fill="none" stroke="#eb8e72" stroke-width="4" d="M38 66h5m34 0h5"/>
+        <g fill="none" stroke-width="2.8">
+          <rect x="34" y="50" width="23" height="15" rx="6"/>
+          <rect x="63" y="50" width="23" height="15" rx="6"/>
+          <path d="M57 55h6m-33-3 4 2m56-2-4 2"/>
+        </g>
+        <path fill="none" d="m34 93 19 11m33-11-19 11M32 116l-2-7m58 7 2-7"/>
+        <path fill="none" stroke="#ebeaff" d="M48 104v13m24-13v13"/>
+      </g>
+    </svg>
+
+    <!-- Edit the name, role and skill labels here. -->
+    <div class="details">
+      <h1><span id="given-name">Aalok</span> <span id="family-name">Shukla</span></h1>
+      <p>Full Stack Developer</p>
+      <h2>Technical skills</h2>
+      <ul>
+        <li class="skill">
+          <svg viewBox="0 0 24 26" aria-hidden="true">
+            <path fill="#429942" d="M12 0 23.3 6.5v13L12 26 .7 19.5v-13Z"/>
+            <path fill="#73be50" d="M12 0 23.3 6.5 12 26 .7 19.5Z"/>
+            <path fill="#589f42" d="M.7 6.5 12 0l11.3 19.5L12 26Z" opacity=".65"/>
+          </svg>
+          Node.js
+        </li>
+        <li class="skill">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.2" fill="#12afd9"/>
+            <g fill="none" stroke="#12afd9" stroke-width="1.6">
+              <ellipse cx="12" cy="12" rx="11" ry="4.3"/>
+              <ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(60 12 12)"/>
+              <ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(120 12 12)"/>
+            </g>
+          </svg>
+          React.js
+        </li>
+        <li class="skill">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#5376dc" d="M3 5h18v14a9 4 0 0 1-18 0Z"/>
+            <ellipse cx="12" cy="5" rx="9" ry="4" fill="#819eff"/>
+            <path fill="none" stroke="#fff" stroke-width="1.5" d="M3 5a9 4 0 0 0 18 0M3 12a9 4 0 0 0 18 0"/>
+          </svg>
+          SQL
+        </li>
+      </ul>
+      <div class="actions">
+        <button type="button" id="download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+          </svg>
+          Download Contact
+        </button>
+        <button type="button" id="copy">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g class="copy-icon">
+              <rect x="8" y="8" width="13" height="13" rx="2"/>
+              <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+            </g>
+            <path class="check-icon" d="m4 12 5 5L20 6"/>
+          </svg>
+          <span role="status">Copy Email</span>
+        </button>
+      </div>
+      <p id="error" role="alert"></p>
+      <!-- Both contact buttons use this email address. -->
+      <input id="email" type="text" value="shuklaraj0902@gmail.com" aria-label="Email address" readonly hidden>
+    </div>
+  </main>
+
+  <script>
+    const toggle = document.querySelector('.toggle');
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      toggle.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+
+    let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try {
+      theme = localStorage.getItem('profile-theme') || theme;
+    } catch {
+      // Some browsers disable storage for local files.
+    }
+    setTheme(theme);
+
+    toggle.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      setTheme(theme);
+      try {
+        localStorage.setItem('profile-theme', theme);
+      } catch {
+        // The toggle still works for the current page.
+      }
+    });
+    const email = document.getElementById('email');
+    const errorMessage = document.getElementById('error');
+    const copyButton = document.getElementById('copy');
+    const copyLabel = copyButton.querySelector('span');
+    let copyTimer;
+
+    function resetFeedback() {
+      clearTimeout(copyTimer);
+      copyButton.classList.remove('copied');
+      copyLabel.textContent = 'Copy Email';
+      errorMessage.textContent = '';
+      email.hidden = true;
+    }
+
+    copyButton.addEventListener('click', async () => {
+      resetFeedback();
+      try {
+        await navigator.clipboard.writeText(email.value);
+        copyButton.classList.add('copied');
+        copyLabel.textContent = 'Email copied!';
+        copyTimer = setTimeout(resetFeedback, 2500);
+      } catch {
+        errorMessage.textContent = 'Couldn’t copy automatically. Copy the address below.';
+        email.hidden = false;
+        email.focus();
+        email.select();
+      }
+    });
+
+    function vCardText(value) {
+      return value.replace(/[\\;,]/g, '\\$&').replace(/\r\n?|\n/g, '\\n');
+    }
+
+    document.getElementById('download').addEventListener('click', () => {
+      resetFeedback();
+      const link = document.createElement('a');
+      try {
+        const given = document.getElementById('given-name').textContent.trim();
+        const family = document.getElementById('family-name').textContent.trim();
+        const role = document.querySelector('.details > p').textContent.trim();
+        const skills = Array.from(document.querySelectorAll('.skill'), item => item.textContent.trim());
+        const vCard = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:' + vCardText(family) + ';' + vCardText(given) + ';;;',
+          'FN:' + vCardText(given + ' ' + family),
+          'TITLE:' + vCardText(role),
+          'EMAIL;TYPE=INTERNET:' + vCardText(email.value),
+          'NOTE:' + vCardText('Technical skills: ' + skills.join(', ')),
+          'END:VCARD',
+          ''
+        ].join('\r\n');
+        const file = new Blob([vCard], { type: 'text/vcard;charset=utf-8' });
+        const url = URL.createObjectURL(file);
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        link.href = url;
+        link.download = given + '-' + family + '.vcf';
+        document.body.appendChild(link);
+        link.click();
+      } catch {
+        errorMessage.textContent = 'Couldn’t create the contact file. Please try again.';
+      } finally {
+        link.remove();
+      }
+    });
+  </script>
+</body>
+</html>
